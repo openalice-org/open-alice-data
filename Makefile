@@ -16,7 +16,7 @@ P            = cd pipeline &&
 EPO_FLAGS    = $(if $(filter full,$(PATENTS)),,$(if $(filter cache,$(PATENTS)),--skip-fetch,--skip-patents))
 
 .PHONY: help setup setup-openvino setup-dedup dedup rescue rescue-pool rescue-embed rescue-sample rescue-label rescue-train rescue-band rescue-apply \
-        corpus split authors patents people merge concat taxonomy embed embed-npu work-umap domains \
+        corpus split authors patents people merge concat taxonomy embed embed-npu work-umap domains author-facts \
         paper-counts shares hindex patch-patents links collab stage publish all
 help:
 	@echo "Setup (uv)"
@@ -94,7 +94,7 @@ patents:
 people: authors patents
 	$(P) for u in $(UNIS); do echo "== $$u"; $(PY) build_people_data.py --method heuristic --no-llm \
 	  --authors-csv data/$$u/authors_v2.csv \
-	  --papers-jsonl data/$$u/quantum_classified_works_specter_reviewed.jsonl \
+	  --papers-jsonl data/$$u/people_works.jsonl \
 	  --patents-csv data/$$u/outputs/author_summary.csv \
 	  --out data/$$u/people_viz_$$u.json || echo "FAILED $$u"; done
 
@@ -103,7 +103,7 @@ merge:
 	$(MAKE) concat
 
 concat:
-	$(P) $(PY) concat_works.py --out data/all_universities_works.jsonl
+	$(P) $(PY) concat_works.py --out data/all_universities_works.jsonl --people-out data/all_people_works.jsonl
 
 taxonomy:
 	$(P) $(PY) build_taxonomy_data.py
@@ -238,6 +238,12 @@ shares:
 hindex:
 	$(P) $(PY) fetch_global_h_index.py
 
+# Researcher-level facts straight from the SweMetrics mirror of OpenAlex (no API calls): the real works count, the current
+# institution and a fresh global h-index. Runs after dedup (which changes the people ids) and supersedes `hindex` in `all`.
+author-facts:
+	$(P) $(PY) swe_author_facts.py --people data/people_viz.json
+	$(P) $(PY) apply_author_facts.py
+
 patch-patents:
 ifeq ($(PATENTS),skip)
 	@echo "PATENTS=skip: skipping patch-patents"
@@ -265,4 +271,4 @@ publish:   # explicit: STAGE_DIR -> APP_PUBLIC (default is a sibling checkout ..
 # dedup rewrites people_viz.json (fuses split author records), then re-runs every id-keyed step, so links/collab come after it.
 # person-papers comes after dedup because the shards must match the FINAL people_viz.json.
 # `all` never touches the app: it ends with `stage`; run `make publish` explicitly.
-all: people merge taxonomy domains paper-counts shares hindex patch-patents dedup person-papers stage
+all: people merge taxonomy domains paper-counts shares patch-patents dedup author-facts person-papers stage

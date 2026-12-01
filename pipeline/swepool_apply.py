@@ -60,15 +60,17 @@ def read_jsonl(path):
 def load_policy(data: Path, accept: float) -> dict:
     cfg = json.loads((ROOT / "corpus" / "config" / "swe_admission.json").read_text())
     out = {}
-    for fam in ("openalex", "swepub"):
+    for fam in ("openalex", "swepub", "author_textnet"):
         c = cfg[fam]
         out[fam] = {"classifier_min_p": c["classifier_min_p"] if c["classifier_min_p"] is not None else accept,
-                    "eikos_min_p": c["eikos_min_p"]}
+                    "eikos_min_p": c["eikos_min_p"], "eikos_band_floor": c.get("eikos_band_floor"),
+                    "enabled": c.get("enabled", True), "require_nordic_country": bool(c.get("require_nordic_country", False))}
     return out
 
 
 def family(row: dict) -> str:
-    return "swepub" if row["sources"][0].startswith("swepub") else "openalex"
+    src = row["sources"][0]
+    return "swepub" if src.startswith("swepub") else "author_textnet" if src == "author_textnet" else "openalex"
 
 
 def decide(data: Path):
@@ -87,11 +89,20 @@ def decide(data: Path):
     for wid, pc in zip(ids, p):
         row = pool[wid]
         pol = policy[family(row)]
+        if not pol["enabled"]:  # a route switched off in swe_admission.json
+            decisions[wid] = {"admitted": False, "stage": "route-disabled", "p_core": round(pc, 4)}
+            band["route disabled in swe_admission.json"] += 1
+            continue
         if pc >= pol["classifier_min_p"]:
             decisions[wid] = {"admitted": True, "stage": "classifier", "p_core": round(pc, 4)}
         elif pc >= reject:
             hit = store.get(wid, text_hash(row["display_name"], row["abstract"][:1400]), key)
             if hit is None:
+                floor = pol.get("eikos_band_floor")
+                if floor is not None and pc < floor:  # too unlikely to be worth an Eikos call (see swe_admission.json)
+                    band["band: below the Eikos floor (not sent, not admitted)"] += 1
+                    decisions[wid] = {"admitted": False, "stage": "below-eikos-floor", "p_core": round(pc, 4)}
+                    continue
                 band["band: not adjudicated yet"] += 1
                 need.append(wid)
                 decisions[wid] = {"admitted": False, "stage": "band-pending", "p_core": round(pc, 4)}
@@ -108,6 +119,18 @@ def decide(data: Path):
     return decisions, pool, band, policy, reject, need
 
 
+NORDIC_BALTIC = {"SE", "NO", "DK", "IS", "FI", "EE", "LV", "LT"}
+
+
+def has_nordic_country(rec: dict) -> bool:
+    for a in rec.get("authorships") or []:
+        if NORDIC_BALTIC & set(a.get("countries") or []):
+            return True
+        if any(i.get("country_code") in NORDIC_BALTIC for i in a.get("institutions") or []):
+            return True
+    return False
+
+
 def reason_for(d: dict) -> str:
     if d["stage"] == "classifier":
         return f"SweMetrics pass: text classifier P(core)={d['p_core']:.2f} (bge-large embeddings + logistic regression)"
@@ -119,6 +142,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--dry-run", action="store_true", help="print the counts only, fetch and write nothing")
+    ap.add_argument("--records", choices=("mirror", "api"), default="mirror",
+                    help="where full records of newly admitted works come from: the SweMetrics mirror (default; slow when its "
+                         "authorship tables are cold) or the OpenAlex API in batches of 100 (cached, authorships truncated at 100)")
     ap.add_argument("--prepare-band", action="store_true",
                     help="write the works that still need an Eikos opinion to swe_band_extra.jsonl and stop")
     args = ap.parse_args()
@@ -128,6 +154,7 @@ def main() -> None:
     decisions, pool, band, policy, reject, need = decide(data)
     if args.prepare_band:
         with open(data / "swe_band_extra.jsonl", "w", encoding="utf-8") as f:
+            need.sort(key=lambda w: -decisions[w]["p_core"])  # most promising first, so an interrupted labelling run keeps the best
             for i, wid in enumerate(need):
                 r = pool[wid]
                 f.write(json.dumps({"item": f"rx_{i + 1:05d}", "id": wid, "year": r.get("publication_year"),
@@ -157,7 +184,9 @@ def main() -> None:
     ids = [int(w.rsplit("/W", 1)[1]) for w in oa_new]
     fetched = missing = 0
     if ids:
-        from swepool_records import iter_records
+        from swepool_records import iter_records, iter_records_api
+        if args.records == "api":
+            iter_records = iter_records_api  # noqa: F811
     with open(data / "swe_accepted_works.jsonl", "a", encoding="utf-8") as out:
         for part in (iter_records(ids, progress=True) if ids else []):
             for wid, rec in sorted(part.items()):
@@ -195,11 +224,14 @@ def main() -> None:
                 out.write(json.dumps({**row, "swe_pass": decisions[w], "authors": sorted(authors[row["swepub_internal_work_id"]], key=lambda a: a["seq"] or 0)},
                                      ensure_ascii=False) + "\n")
     # --- corpus extension: the store filtered by the CURRENT decisions, flags refreshed
-    n_ext = 0
+    n_ext = n_non_nordic = 0
     with open(data / "swe_corpus_extension.jsonl", "w", encoding="utf-8") as out:
         for rec in read_jsonl(data / "swe_accepted_works.jsonl"):
             d = decisions.get(rec["id"])
             if not d or not d["admitted"]:
+                continue
+            if policy[family(pool[rec["id"]])]["require_nordic_country"] and not has_nordic_country(rec):
+                n_non_nordic += 1  # the route is switched on only for works with a Nordic/Baltic country
                 continue
             rec["swe_pass"] = d
             rec["quantum_inclusion_reasons"] = [reason_for(d)]
@@ -208,7 +240,7 @@ def main() -> None:
     manifest = {
         "stage": "S5 apply", "scored": len(decisions), "admitted": len(admitted), "admitted_by_source": dict(by_src),
         "band": dict(band), "accepted_store_before": len(have), "records_fetched": fetched, "swepub_only_added": len(todo),
-        "stored_but_no_longer_admitted": len(drift), "extension_works": n_ext, "policy": policy, "reject": reject, "band_pending": len(need),
+        "stored_but_no_longer_admitted": len(drift), "extension_works": n_ext, "extension_excluded_non_nordic": n_non_nordic, "policy": policy, "reject": reject, "band_pending": len(need),
         "seconds": round(time.time() - t0),
     }
     (data / "swe_apply_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

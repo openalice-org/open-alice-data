@@ -85,7 +85,7 @@ def plan(state: dict, snaps: dict) -> dict:
     else:
         harvest = (0, 0)
     p["harvest"] = {"todo": harvest[0], "seconds": harvest[1], "note": f"text net last full {tn.get('last_full', 'never')}"}
-    raw = [DATA / "swe_textnet_raw.jsonl", DATA / "swe_swepub_raw.jsonl"]
+    raw = [DATA / "swe_textnet_raw.jsonl", DATA / "swe_swepub_raw.jsonl", DATA / "author_textnet_raw.jsonl"]
     fp = swe_state.fingerprint(*[r for r in raw if r.exists()])
     pool = list(jl(DATA / "swe_pool.jsonl"))
     need = not pool or state["stamps"].get("assemble") != fp

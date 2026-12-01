@@ -24,6 +24,8 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Concatenate per-university classified-works JSONL files")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--people-out", type=Path, default=None,
+                        help="also concatenate the per-university people_works.jsonl (affiliation + researchers' other works)")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent
@@ -36,6 +38,12 @@ def main() -> None:
         paths.append(path)
     n = concat_works(paths, args.out)
     print(f"Wrote {n} works to {args.out}")
+    if args.people_out:
+        ppaths = [p.with_name("people_works.jsonl") for p in paths]
+        missing = [p for p in ppaths if not p.exists()]
+        if missing:
+            raise FileNotFoundError(f"Missing people-level works file: {missing[0]} (run make split)")
+        print(f"Wrote {concat_works(ppaths, args.people_out)} people-level works to {args.people_out}")
 
 
 if __name__ == "__main__":

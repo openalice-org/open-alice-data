@@ -169,25 +169,25 @@ def iter_records(work_ids, progress=False):
     """Yield {work_id: record} one id-chunk at a time, so a caller can checkpoint after every chunk."""
     for n, chunk in enumerate(id_chunks(work_ids), 1):
         w_where = where(chunk)
-        works = {r["work_id"]: r for r in query(f"select {WORK_COLS} from oa.works where {w_where}", timeout=290)}
-        abstracts = {r["work_id"]: r["abstract"] for r in query(f"select work_id, abstract from oa.works_abstracts where {w_where}", timeout=290)}
+        works = {r["work_id"]: r for r in query(f"select {WORK_COLS} from openalex.main.works where {w_where}", timeout=290)}
+        abstracts = {r["work_id"]: r["abstract"] for r in query(f"select work_id, abstract from openalex.main.works_abstracts where {w_where}", timeout=290)}
         auths = collections.defaultdict(list)
         for r in query(f"select work_id, author_position, author_id, author_display_name, orcid, raw_orcid, raw_author_name, "
-                       f"is_corresponding, raw_affiliation_strings, countries from oa.works_authorships where {w_where}", timeout=290):
+                       f"is_corresponding, raw_affiliation_strings, countries from openalex.main.works_authorships where {w_where}", timeout=290):
             auths[r["work_id"]].append(r)
         insts = collections.defaultdict(lambda: collections.defaultdict(list))
         for r in query(f"select work_id, author_id, institution_id, institution_display_name, institution_ror, institution_country_code, "
-                       f"institution_type, lineage from oa.works_authorship_institutions where {w_where}", timeout=290):
+                       f"institution_type, lineage from openalex.main.works_authorship_institutions where {w_where}", timeout=290):
             insts[r["work_id"]][r["author_id"]].append(r)
         affs = collections.defaultdict(lambda: collections.defaultdict(list))
-        for r in query(f"select work_id, author_id, raw_affiliation_string, institution_id from oa.works_authorship_affiliations where {w_where}", timeout=290):
+        for r in query(f"select work_id, author_id, raw_affiliation_string, institution_id from openalex.main.works_authorship_affiliations where {w_where}", timeout=290):
             affs[r["work_id"]][r["author_id"]].append(r)
         topics = collections.defaultdict(list)
         for r in query(f"select work_id, topic_id, display_name, score, subfield_id, subfield_display_name, field_id, field_display_name, "
-                       f"domain_id, domain_display_name from oa.works_topics where {w_where} order by score desc", timeout=290):
+                       f"domain_id, domain_display_name from openalex.main.works_topics where {w_where} order by score desc", timeout=290):
             topics[r["work_id"]].append(r)
         kws = collections.defaultdict(list)
-        for r in query(f"select work_id, keyword_id, display_name, score from oa.works_keywords where {w_where} order by score desc", timeout=290):
+        for r in query(f"select work_id, keyword_id, display_name, score from openalex.main.works_keywords where {w_where} order by score desc", timeout=290):
             kws[r["work_id"]].append(r)
         out = {wid: _build(wid, w, abstracts.get(wid), auths[wid], insts[wid], affs[wid], topics[wid], kws[wid]) for wid, w in works.items()}
         if progress:
@@ -258,3 +258,62 @@ if __name__ == "__main__":
         validate(args.validate)
     else:
         ap.print_help()
+
+
+# ---------------------------------------------------------------- OpenAlex API as the record source
+# The mirror's authorship tables can take minutes per chunk when their columns are cold on the server. The API
+# returns the same record shape natively, in batches of 100 works per request: about 125 requests for 12,000 works.
+# Cached on disk (never refetched); authorships are truncated at 100 authors per work by the API.
+API_URL = "https://api.openalex.org/works"
+API_BATCH = 100
+API_CACHE = HERE.parent / "corpus" / "data" / "api_records_cache.jsonl"
+
+
+def iter_records_api(work_ids, progress=False):
+    """Yield {work_id: record} per batch of up to 100 works from the OpenAlex API, skipping works already cached."""
+    import json
+    import os
+    import time
+
+    import requests
+    from dotenv import load_dotenv
+
+    load_dotenv(HERE.parent / "corpus" / ".env")  # the corpus builder's key; never printed
+    key, mailto = os.environ.get("OPENALEX_API_KEY", ""), os.environ.get("OPENALEX_MAILTO", "")
+    ids = sorted({int(i) for i in work_ids})
+    cache = {}
+    if API_CACHE.exists():
+        for line in open(API_CACHE, encoding="utf-8"):
+            r = json.loads(line)
+            cache[int(r["id"].rsplit("/W", 1)[1])] = r
+    todo = [i for i in ids if i not in cache]
+    if progress:
+        print(f"  records: {len(ids)} wanted, {len(ids) - len(todo)} cached, {len(todo)} to fetch in {-(-len(todo) // API_BATCH)} API requests", flush=True)
+    done_cached = {i: cache[i] for i in ids if i in cache}
+    if done_cached:
+        yield done_cached
+    for n in range(0, len(todo), API_BATCH):
+        batch = todo[n:n + API_BATCH]
+        params = {"filter": "openalex:" + "|".join(f"W{i}" for i in batch), "per-page": API_BATCH}
+        if key:
+            params["api_key"] = key
+        elif mailto:
+            params["mailto"] = mailto
+        results = None
+        for attempt in range(4):
+            resp = requests.get(API_URL, params=params, timeout=60)
+            if resp.status_code == 429:
+                time.sleep(min(float(resp.headers.get("Retry-After", 2 ** attempt)), 30))
+                continue
+            resp.raise_for_status()
+            results = resp.json().get("results", [])
+            break
+        if results is None:
+            raise RuntimeError("OpenAlex API: rate limited after 4 attempts; rerun later (the cache keeps what was fetched)")
+        with open(API_CACHE, "a", encoding="utf-8") as f:
+            for r in results:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        if progress:
+            print(f"  API batch {n // API_BATCH + 1}: {len(results)}/{len(batch)} works", flush=True)
+        yield {int(r["id"].rsplit("/W", 1)[1]): r for r in results}
+        time.sleep(0.2)

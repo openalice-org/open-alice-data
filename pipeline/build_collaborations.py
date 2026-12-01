@@ -149,7 +149,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--works-glob",
-        default="data/*/quantum_classified_works_specter_reviewed.jsonl",
+        default="data/*/people_works.jsonl",
         help="glob pattern for per-university quantum-classified works jsonl files",
     )
     parser.add_argument("--people-viz", type=Path, default=Path("data/people_viz.json"))

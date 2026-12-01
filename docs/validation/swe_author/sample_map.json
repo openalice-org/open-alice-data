@@ -1,0 +1,1022 @@
+{
+ "av_0001": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2271284745",
+  "p_core": 0.7082,
+  "topic": "Cold Atom Physics and Bose-Einstein Condensates"
+ },
+ "av_0002": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2626937963",
+  "p_core": 0.9513,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0003": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W3007333364",
+  "p_core": 0.5664,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0004": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2060856012",
+  "p_core": 0.6487,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0005": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W7205412197",
+  "p_core": 0.7721,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0006": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2900340304",
+  "p_core": 0.9745,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0007": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2027313261",
+  "p_core": 0.8609,
+  "topic": "Strong Light-Matter Interactions"
+ },
+ "av_0008": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2760755586",
+  "p_core": 0.6624,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0009": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W256285137",
+  "p_core": 0.5119,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0010": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W3025945295",
+  "p_core": 0.9669,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0011": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W4295066791",
+  "p_core": 0.8371,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0012": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2918765662",
+  "p_core": 0.8087,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0013": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4312720775",
+  "p_core": 0.4905,
+  "topic": "Quantum Computing Algorithms and Architecture"
+ },
+ "av_0014": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W1569466902",
+  "p_core": 0.1531,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0015": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W7160661441",
+  "p_core": 0.4379,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0016": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2016277668",
+  "p_core": 0.9784,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0017": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2980872677",
+  "p_core": 0.7159,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0018": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2101397027",
+  "p_core": 0.9725,
+  "topic": "Noncommutative and Quantum Gravity Theories"
+ },
+ "av_0019": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2044801174",
+  "p_core": 0.9913,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0020": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2104229519",
+  "p_core": 0.9113,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0021": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2076053319",
+  "p_core": 0.9294,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0022": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W3207323571",
+  "p_core": 0.3185,
+  "topic": "Molecular Spectroscopy and Structure"
+ },
+ "av_0023": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4406759429",
+  "p_core": 0.8335,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0024": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2062603068",
+  "p_core": 0.8415,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0025": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2033765822",
+  "p_core": 0.4908,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0026": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W1535858750",
+  "p_core": 0.7946,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0027": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2053495253",
+  "p_core": 0.5486,
+  "topic": "Nuclear physics research studies"
+ },
+ "av_0028": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W1998502825",
+  "p_core": 0.9779,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0029": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W1984450842",
+  "p_core": 0.9371,
+  "topic": "Superconducting and THz Device Technology"
+ },
+ "av_0030": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4310433596",
+  "p_core": 0.7269,
+  "topic": "Plasmonic and Surface Plasmon Research"
+ },
+ "av_0031": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W1832970188",
+  "p_core": 0.995,
+  "topic": "Quantum Mechanics and Applications"
+ },
+ "av_0032": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2888909532",
+  "p_core": 0.6903,
+  "topic": "Photonic and Optical Devices"
+ },
+ "av_0033": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4285726038",
+  "p_core": 0.947,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0034": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2070843794",
+  "p_core": 0.954,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0035": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2053682520",
+  "p_core": 0.7005,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0036": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4416020100",
+  "p_core": 0.6558,
+  "topic": "Strong Light-Matter Interactions"
+ },
+ "av_0037": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W3008012230",
+  "p_core": 0.5804,
+  "topic": "Advanced Semiconductor Detectors and Materials"
+ },
+ "av_0038": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W6903793479",
+  "p_core": 0.4603,
+  "topic": "Advanced Mathematical Theories and Applications"
+ },
+ "av_0039": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W4318473479",
+  "p_core": 0.3569,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0040": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W1888654944",
+  "p_core": 0.4455,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0041": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2062451940",
+  "p_core": 0.8929,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0042": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4248244563",
+  "p_core": 0.3485,
+  "topic": "Quantum Mechanics and Applications"
+ },
+ "av_0043": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2040540537",
+  "p_core": 0.826,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0044": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2099180820",
+  "p_core": 0.625,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0045": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2797860621",
+  "p_core": 0.9312,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0046": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4405183524",
+  "p_core": 0.9749,
+  "topic": "Quantum Computing Algorithms and Architecture"
+ },
+ "av_0047": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2529078604",
+  "p_core": 0.8968,
+  "topic": "Nuclear physics research studies"
+ },
+ "av_0048": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W259808680",
+  "p_core": 0.4325,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0049": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2103346599",
+  "p_core": 0.8976,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0050": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2012214122",
+  "p_core": 0.9185,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0051": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W1985507905",
+  "p_core": 0.768,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0052": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4390632487",
+  "p_core": 0.6212,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0053": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W4414593125",
+  "p_core": 0.8133,
+  "topic": "Physics of Superconductivity and Magnetism"
+ },
+ "av_0054": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2086288012",
+  "p_core": 0.6037,
+  "topic": "Rare-earth and actinide compounds"
+ },
+ "av_0055": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2157100467",
+  "p_core": 0.4405,
+  "topic": "Philosophy and Theoretical Science"
+ },
+ "av_0056": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2972487605",
+  "p_core": 0.926,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0057": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2726550346",
+  "p_core": 0.5772,
+  "topic": "Plasmonic and Surface Plasmon Research"
+ },
+ "av_0058": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W3216838155",
+  "p_core": 0.6785,
+  "topic": "Nuclear physics research studies"
+ },
+ "av_0059": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W7235842038",
+  "p_core": 0.7343,
+  "topic": "Photorefractive and Nonlinear Optics"
+ },
+ "av_0060": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2028010721",
+  "p_core": 0.427,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0061": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2616102110",
+  "p_core": 0.823,
+  "topic": "Quantum Mechanics and Applications"
+ },
+ "av_0062": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W1856750916",
+  "p_core": 0.2846,
+  "topic": "Mathematical functions and polynomials"
+ },
+ "av_0063": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2918824496",
+  "p_core": 0.9881,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0064": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2035649836",
+  "p_core": 0.3776,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0065": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W3010559470",
+  "p_core": 0.4009,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0066": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2903401186",
+  "p_core": 0.7968,
+  "topic": "2D Materials and Applications"
+ },
+ "av_0067": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4410288825",
+  "p_core": 0.7346,
+  "topic": "Quantum Mechanics and Non-Hermitian Physics"
+ },
+ "av_0068": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W192463444",
+  "p_core": 0.9824,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0069": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W6980602552",
+  "p_core": 0.3319,
+  "topic": "Advanced Topics in Algebra"
+ },
+ "av_0070": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W1677526718",
+  "p_core": 0.9855,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0071": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2959757045",
+  "p_core": 0.995,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0072": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2559777538",
+  "p_core": 0.6751,
+  "topic": "Magnetic properties of thin films"
+ },
+ "av_0073": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W1576178736",
+  "p_core": 0.1756,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0074": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2043587786",
+  "p_core": 0.9907,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0075": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2092678714",
+  "p_core": 0.822,
+  "topic": "Quantum optics and atomic interactions"
+ },
+ "av_0076": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W3211697940",
+  "p_core": 0.8644,
+  "topic": "Cosmology and Gravitation Theories"
+ },
+ "av_0077": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2276170512",
+  "p_core": 0.9655,
+  "topic": "Quantum many-body systems"
+ },
+ "av_0078": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W4401076760",
+  "p_core": 0.9836,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0079": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W7224741868",
+  "p_core": 0.9941,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0080": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W3170084951",
+  "p_core": 0.9128,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0081": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W1986708604",
+  "p_core": 0.8613,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0082": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4402362641",
+  "p_core": 0.7982,
+  "topic": "Quantum many-body systems"
+ },
+ "av_0083": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2062835667",
+  "p_core": 0.8739,
+  "topic": "Cold Atom Physics and Bose-Einstein Condensates"
+ },
+ "av_0084": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2259741723",
+  "p_core": 0.9708,
+  "topic": "Cold Atom Physics and Bose-Einstein Condensates"
+ },
+ "av_0085": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W3092657983",
+  "p_core": 0.9012,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0086": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2901428472",
+  "p_core": 0.9726,
+  "topic": "Superconducting and THz Device Technology"
+ },
+ "av_0087": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4411401141",
+  "p_core": 0.9672,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0088": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2007175551",
+  "p_core": 0.8044,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0089": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2050689245",
+  "p_core": 0.9012,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0090": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W7148529265",
+  "p_core": 0.9922,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0091": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2073333354",
+  "p_core": 0.974,
+  "topic": "Strong Light-Matter Interactions"
+ },
+ "av_0092": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W7225151421",
+  "p_core": 0.4486,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0093": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W7213500816",
+  "p_core": 0.9633,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0094": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W4393212748",
+  "p_core": 0.7343,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0095": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W1656554088",
+  "p_core": 0.6737,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0096": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2951880039",
+  "p_core": 0.8071,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0097": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W6910833",
+  "p_core": 0.6502,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0098": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W1964188579",
+  "p_core": 0.6021,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0099": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2001278279",
+  "p_core": 0.3463,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0100": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2318590357",
+  "p_core": 0.6965,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0101": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2780933375",
+  "p_core": 0.9594,
+  "topic": "Quantum Computing Algorithms and Architecture"
+ },
+ "av_0102": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2087888418",
+  "p_core": 0.6769,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0103": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2329361221",
+  "p_core": 0.9117,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0104": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4386823124",
+  "p_core": 0.9938,
+  "topic": "Quantum Computing Algorithms and Architecture"
+ },
+ "av_0105": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W3011065089",
+  "p_core": 0.7578,
+  "topic": "Surface and Thin Film Phenomena"
+ },
+ "av_0106": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W1865394713",
+  "p_core": 0.9162,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0107": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2970022862",
+  "p_core": 0.5656,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0108": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W4230095314",
+  "p_core": 0.6731,
+  "topic": "Neutrino Physics Research"
+ },
+ "av_0109": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W3178633198",
+  "p_core": 0.9815,
+  "topic": "Quantum Computing Algorithms and Architecture"
+ },
+ "av_0110": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W4320866356",
+  "p_core": 0.9439,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0111": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4324029146",
+  "p_core": 0.9802,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0112": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2075207485",
+  "p_core": 0.957,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0113": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W1974335553",
+  "p_core": 0.5782,
+  "topic": "Strong Light-Matter Interactions"
+ },
+ "av_0114": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2901434472",
+  "p_core": 0.9433,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0115": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W1980384654",
+  "p_core": 0.7792,
+  "topic": "Strong Light-Matter Interactions"
+ },
+ "av_0116": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2055472226",
+  "p_core": 0.9929,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0117": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W1975019734",
+  "p_core": 0.9734,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0118": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4413458317",
+  "p_core": 0.7352,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0119": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W3214289979",
+  "p_core": 0.8056,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0120": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W3104812481",
+  "p_core": 0.9246,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0121": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2069555293",
+  "p_core": 0.3827,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0122": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W270188274",
+  "p_core": 0.6603,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0123": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2924400921",
+  "p_core": 0.3239,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0124": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4392715879",
+  "p_core": 0.9017,
+  "topic": "Superconducting and THz Device Technology"
+ },
+ "av_0125": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2266991417",
+  "p_core": 0.5163,
+  "topic": "Nuclear physics research studies"
+ },
+ "av_0126": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2008848728",
+  "p_core": 0.9842,
+  "topic": "Quantum many-body systems"
+ },
+ "av_0127": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W7118626650",
+  "p_core": 0.6626,
+  "topic": "Quantum optics and atomic interactions"
+ },
+ "av_0128": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2027752734",
+  "p_core": 0.3593,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0129": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W3014455985",
+  "p_core": 0.707,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0130": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2021376045",
+  "p_core": 0.7717,
+  "topic": "Spectral Theory in Mathematical Physics"
+ },
+ "av_0131": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2050288997",
+  "p_core": 0.9247,
+  "topic": "Nonlinear Waves and Solitons"
+ },
+ "av_0132": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W7127308666",
+  "p_core": 0.9981,
+  "topic": "Topological Materials and Phenomena"
+ },
+ "av_0133": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2155977332",
+  "p_core": 0.8923,
+  "topic": "Superconducting and THz Device Technology"
+ },
+ "av_0134": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W6990426355",
+  "p_core": 0.9859,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0135": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2431492764",
+  "p_core": 0.9757,
+  "topic": "Advanced Condensed Matter Physics"
+ },
+ "av_0136": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2047179641",
+  "p_core": 0.7896,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0137": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2017346616",
+  "p_core": 0.8994,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0138": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W1980236998",
+  "p_core": 0.1593,
+  "topic": "Atomic and Molecular Physics"
+ },
+ "av_0139": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2022288774",
+  "p_core": 0.9251,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0140": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2535320757",
+  "p_core": 0.9421,
+  "topic": "Particle physics theoretical and experimental studies"
+ },
+ "av_0141": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W1634590714",
+  "p_core": 0.8112,
+  "topic": "Cold Atom Physics and Bose-Einstein Condensates"
+ },
+ "av_0142": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W3001807893",
+  "p_core": 0.4737,
+  "topic": "Strong Light-Matter Interactions"
+ },
+ "av_0143": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W7157049673",
+  "p_core": 0.4621,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0144": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W1755291902",
+  "p_core": 0.876,
+  "topic": "Black Holes and Theoretical Physics"
+ },
+ "av_0145": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W3013791226",
+  "p_core": 0.723,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0146": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2071563131",
+  "p_core": 0.6315,
+  "topic": "Physics of Superconductivity and Magnetism"
+ },
+ "av_0147": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W3028006981",
+  "p_core": 0.4588,
+  "topic": "Cosmology and Gravitation Theories"
+ },
+ "av_0148": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4401075288",
+  "p_core": 0.7968,
+  "topic": "Advanced Optical Sensing Technologies"
+ },
+ "av_0149": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W4414763817",
+  "p_core": 0.9893,
+  "topic": "Advanced Thermodynamics and Statistical Mechanics"
+ },
+ "av_0150": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2027679216",
+  "p_core": 0.8722,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0151": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2009256754",
+  "p_core": 0.8385,
+  "topic": "Atomic and Molecular Physics"
+ },
+ "av_0152": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2963049498",
+  "p_core": 0.6833,
+  "topic": "Quantum Chromodynamics and Particle Interactions"
+ },
+ "av_0153": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2770995262",
+  "p_core": 0.9405,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0154": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2094571487",
+  "p_core": 0.5718,
+  "topic": "Cosmology and Gravitation Theories"
+ },
+ "av_0155": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W2982212599",
+  "p_core": 0.5171,
+  "topic": "Semiconductor Lasers and Optical Devices"
+ },
+ "av_0156": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2949732736",
+  "p_core": 0.7353,
+  "topic": "Cold Atom Physics and Bose-Einstein Condensates"
+ },
+ "av_0157": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W3191608116",
+  "p_core": 0.9547,
+  "topic": "Quantum Mechanics and Non-Hermitian Physics"
+ },
+ "av_0158": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2543647439",
+  "p_core": 0.7866,
+  "topic": "Quantum and electron transport phenomena"
+ },
+ "av_0159": {
+  "stratum": "author_band_rej",
+  "work_id": "https://openalex.org/W1973448299",
+  "p_core": 0.219,
+  "topic": "Semiconductor Quantum Structures and Devices"
+ },
+ "av_0160": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W1940827260",
+  "p_core": 0.1451,
+  "topic": "Laser-Matter Interactions and Applications"
+ },
+ "av_0161": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2037043321",
+  "p_core": 0.8037,
+  "topic": "Physics of Superconductivity and Magnetism"
+ },
+ "av_0162": {
+  "stratum": "author_hep",
+  "work_id": "https://openalex.org/W2759051043",
+  "p_core": 0.969,
+  "topic": "Relativity and Gravitational Theory"
+ },
+ "av_0163": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2084108182",
+  "p_core": 0.9179,
+  "topic": "Quantum many-body systems"
+ },
+ "av_0164": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W7117148124",
+  "p_core": 0.5021,
+  "topic": "Electronic and Structural Properties of Oxides"
+ },
+ "av_0165": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W2146908815",
+  "p_core": 0.9439,
+  "topic": "Quantum many-body systems"
+ },
+ "av_0166": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2094602010",
+  "p_core": 0.655,
+  "topic": "Advanced NMR Techniques and Applications"
+ },
+ "av_0167": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W4416104499",
+  "p_core": 0.8465,
+  "topic": "Quantum Computing Algorithms and Architecture"
+ },
+ "av_0168": {
+  "stratum": "author_clf",
+  "work_id": "https://openalex.org/W7133750149",
+  "p_core": 0.9866,
+  "topic": "Quantum Information and Cryptography"
+ },
+ "av_0169": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W3120513766",
+  "p_core": 0.828,
+  "topic": "Surface and Thin Film Phenomena"
+ },
+ "av_0170": {
+  "stratum": "author_eikos",
+  "work_id": "https://openalex.org/W2929192657",
+  "p_core": 0.3895,
+  "topic": "Quantum optics and atomic interactions"
+ }
+}

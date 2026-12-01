@@ -48,7 +48,7 @@ Assumes you already have the corpus file (see [Inputs that are not in git](#inpu
 mkdir -p corpus/data
 # place the corpus at corpus/data/sweden_quantum_works.jsonl
 make split RESCUE=0      # corpus -> one file per institution
-make all                 # people, merge, taxonomy, domains, counts, shares, hindex, patents, dedup, person-papers, stage
+make all                 # people, merge, taxonomy, domains, counts, shares, patents, dedup, author-facts, person-papers, stage
 ```
 
 Outputs are in `build/data/`. `make all` never touches the app. To update the app, run `make publish`
@@ -104,7 +104,8 @@ make all
 | `publish` | Copy from `STAGE_DIR` to `APP_PUBLIC`. Never part of `all`. |
 | `work-umap` | one global 2-D UMAP over every accepted work's cached embedding (CPU, seeded, about 1 min). |
 | `person-papers` | per-person paper shards for the app's 3D explorer (triangle and UMAP positions); runs after `dedup` so they match the final `people_viz.json`. |
-| `all` | `people merge taxonomy domains paper-counts shares hindex patch-patents dedup person-papers stage`. |
+| `author-facts` | OpenAlex's own researcher-level facts from the SweMetrics mirror, no API calls (`swe_author_facts.py`, then `apply_author_facts.py`): the real works count (replaces `total_papers`), `current_institution`, a fresh `global_h_index`. Runs after `dedup`; supersedes `hindex` in `all`. |
+| `all` | `people merge taxonomy domains paper-counts shares patch-patents dedup author-facts person-papers stage`. |
 | `embed` | Embed all works on CUDA (optional). |
 | `embed-npu` | Embed missing works on the Intel NPU. |
 
