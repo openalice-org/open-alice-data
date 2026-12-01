@@ -15,12 +15,14 @@ meta so the paper positions stay consistent with the published person shares.
 Output: one JSON shard per (OpenAlex author number mod N_SHARDS), so the
 frontend fetches ~0.5 MB when a person is opened rather than the whole set.
 
-  shard file:  {"<person id>": [[wid, year, cites, n_authors, s, cm, cp, title, doi, ux, uy], ...]}
+  shard file:  {"<person id>": [[wid, year, cites, n_authors, s, cm, cp, title, doi, ux, uy, fwci], ...]}
   wid   = OpenAlex work number (W123 -> 123)
   s/cm/cp = sensing / communication / computing share, integer per-mille (sum ~1000)
   ux/uy = position on the global UMAP of work embeddings (build_work_umap.py), integer 0..1000
           after clipping the 0.5th/99.5th percentile of all fitted works; -1 when a work has
           no UMAP position
+  fwci  = field-weighted citation impact from OpenAlex (corpus/data/work_fwci.jsonl, swe_work_fwci.py), rounded to
+          two decimals; -1 when unknown. Optional: shards built before it have 11 columns.
 
 Run (from this directory, after build_domain_specter.py):
   ../.venv/bin/python3 build_person_papers.py --people PATH/people_viz.json --out DIR
@@ -165,6 +167,14 @@ def main() -> int:
     tri = tri / tri.sum(axis=1, keepdims=True)
     permille = np.rint(tri * 1000).astype(int)
 
+    fwci = {}
+    fwci_path = Path(__file__).resolve().parent.parent / "corpus" / "data" / "work_fwci.jsonl"
+    if fwci_path.exists():
+        for line in open(fwci_path, encoding="utf-8"):
+            r = json.loads(line)
+            fwci[int(r["work_id"])] = r["fwci"]
+    print(f"fwci known for {sum(1 for w in wids if num(w) in fwci)} of {len(wids)} works" if fwci else "no fwci cache: column is -1")
+
     umap_xy = load_umap_scaled()
     no_umap = sum(w not in umap_xy for w in wids)
     if no_umap:
@@ -174,7 +184,9 @@ def main() -> int:
     for i, w in enumerate(wids):
         year, cites, n_auth, title, doi = meta[w]
         ux, uy = umap_xy.get(w, (-1, -1))
-        row = [num(w), year, cites, n_auth, int(permille[i, 0]), int(permille[i, 1]), int(permille[i, 2]), title, doi, ux, uy]
+        f = fwci.get(num(w))
+        row = [num(w), year, cites, n_auth, int(permille[i, 0]), int(permille[i, 1]), int(permille[i, 2]), title, doi, ux, uy,
+               round(f, 2) if f is not None else -1]
         for pid in work_people[w]:
             shards[shard_of(pid)][pid].append(row)
 
