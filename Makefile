@@ -139,7 +139,7 @@ RESCUE_EMB   = --works ../corpus/data/rescue_pool.jsonl --target-emb ../corpus/d
 # # iGPU) are OpenVINO-ONLY. There is no CUDA/ROCm path yet, and `--device CPU` through        #
 # # OpenVINO is untested and slow. Without Intel hardware, skip `make rescue` (RESCUE=0).      #
 # ############################################################################################
-# ---- Rescue pass (docs/METHODOLOGY.md, 'The rescue pass'): re-screen rule-excluded candidates with a text classifier.
+# ---- Rescue pass (docs/METHODOLOGY.md, section 3.2): re-screen rule-excluded candidates with a text classifier.
 # Runs after corpus steps 01-05 and before `split`. About 2 hours end to end (NPU embedding ~55 min, Eikos labelling ~45 min + band).
 rescue: rescue-pool rescue-embed rescue-sample rescue-label rescue-train rescue-band rescue-apply
 
@@ -166,7 +166,7 @@ rescue-band:    # R4a: Eikos adjudicates the uncertain band
 rescue-apply:   # R4b: write corpus/data/sweden_quantum_works_with_rescue.jsonl (+ manifest)
 	$(P) $(PY) rescue_apply.py
 
-# ---- SweMetrics enrichment (docs/METHODOLOGY.md, 'SweMetrics enrichment'): a broader candidate pool from the
+# ---- SweMetrics enrichment (docs/METHODOLOGY.md, section 3.3): a broader candidate pool from the
 # OpenAlex mirror and Swepub in the SweMetrics DuckDB, gated by the same embedding classifier as the rescue pass.
 # Needs SWEMETRICS_API_KEY in .env for swe-harvest (about 1 h of queries, resumable); everything after runs locally.
 SWE_EMB = --works ../corpus/data/swe_pool.jsonl --target-emb ../corpus/data/swe_pool_bge.npy --target-ids ../corpus/data/swe_pool_bge_ids.json --parts-dir caches/bge_partial_swe

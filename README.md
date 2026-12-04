@@ -64,8 +64,8 @@ explicitly; it copies `build/data/` to `APP_PUBLIC`.
 | Data steps | `make all` | about 10-25 min | caches (see below) |
 
 Disk use: corpus data about 16 GB (candidate union about 4 GB plus route caches); pipeline data and
-caches about 7.5 GB. Peak memory per stage is capped by `MEM_CAP`. Timings and the breakdown of the rescue
-pass are in [METHODOLOGY section 6](docs/METHODOLOGY.md).
+caches about 7.5 GB. Peak memory per stage is capped by `MEM_CAP`. The rescue pass splits into NPU embedding
+(about 55 minutes) and Eikos labelling (about 45 minutes, plus about 60 for the uncertain band).
 
 ```bash
 make corpus      # OpenAlex steps 01-05
@@ -87,7 +87,7 @@ make all
 | `corpus` | Build and classify the corpus from OpenAlex (steps 01-05). |
 | `rescue` | Whole rescue pass: `rescue-pool`, `rescue-embed`, `rescue-sample`, `rescue-label`, `rescue-train`, `rescue-band`, `rescue-apply`. |
 | `swe-plan` | What the SweMetrics enrichment still has to do at each stage, with time estimates. Runs nothing. |
-| `swe-update` | The weekly command: runs only the pending stages (harvest when SweMetrics has a new snapshot, embedding and labelling only for new works). Needs `SWEMETRICS_API_KEY` in `.env` and, for the gate, the OpenVINO environment. See METHODOLOGY 3.2b. |
+| `swe-update` | The weekly command: runs only the pending stages (harvest when SweMetrics has a new snapshot, embedding and labelling only for new works). Needs `SWEMETRICS_API_KEY` in `.env` and, for the gate, the OpenVINO environment. See METHODOLOGY 3.3. |
 | `swe` | The whole SweMetrics enrichment from scratch (harvest, pool, embed, sample, label, train, band, apply). |
 | `split` | Write one corpus file per institution (`RESCUE=0` forces the rule-only corpus). |
 | `authors`, `patents`, `people` | Per-institution author extraction, patents, people data. |
@@ -116,7 +116,7 @@ corpus/            Step 0: builds and classifies the quantum corpus from OpenAle
 pipeline/          Rescue pass (rescue_*.py) and data steps; data/ and caches/ are created inside it
 dedup/             Splink duplicate-author fusion (run by make dedup; set up with make setup-dedup)
 scripts/           Helper scripts, e.g. export_eikos_openvino.py (Eikos-4B -> OpenVINO)
-docs/              METHODOLOGY.md (methods note), NPU_SETUP.md, HANDOVER_sprint13.md (historical)
+docs/              METHODOLOGY.md (methods note), METHODOLOGY_PROPOSED_CHANGES.md, NPU_SETUP.md, HANDOVER_sprint13.md (historical)
 docs/validation/   Audit evidence: blind samples, labels, analysis scripts (see its README)
 build/             Generated output; build/data/ holds the five JSONs (git-ignored)
 models/            Local model files, e.g. models/eikos (git-ignored)
@@ -138,7 +138,7 @@ models/            Local model files, e.g. models/eikos (git-ignored)
 ## Opt-outs (GDPR)
 
 `make stage` (and so `make all`) removes opted-out people from what is exported, keeping their papers in every aggregate
-and their name as a co-author of papers: see METHODOLOGY 3.8. Put the opt-outs in `private/optout.jsonl` (git-ignored, never
+and their name as a co-author of papers: see METHODOLOGY 3.4. Put the opt-outs in `private/optout.jsonl` (git-ignored, never
 commit it; the format is in `docs/optout.example.jsonl`) or point `OPTOUT_FILE` at it. A missing registry only warns;
 set `OPTOUT_REQUIRED=1` to make it an error. If the per-person paper shards exist in `pipeline/data/person_papers` (`make person-papers`; `make publish` copies them too),
 filtered copies are staged under `STAGE_DIR/person_papers`.
