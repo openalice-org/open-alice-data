@@ -53,11 +53,12 @@ from swemetrics import NORDIC_BALTIC, SweMetricsError, chunks, in_list, query  #
 CORPUS_DATA = HERE.parent / "corpus" / "data"
 CONFIG = HERE.parent / "corpus" / "config" / "sweden_quantum_paper_filter.json"
 RAW = CORPUS_DATA / "swe_textnet_raw.jsonl"
+AUTHOR_RAW = CORPUS_DATA / "author_textnet_raw.jsonl"  # swe_author_textnet.py: text net anchored on the researchers
 DONE = CORPUS_DATA / "swe_textnet_raw.done.json"
 SWEPUB_RAW = CORPUS_DATA / "swe_swepub_raw.jsonl"
 SWEPUB_AUTHORS = CORPUS_DATA / "swe_swepub_authors.jsonl"
 
-MAX_WORK_ID = 7_300_000_000  # oa.works runs up to about 7.22e9
+MAX_WORK_ID = 7_300_000_000  # openalex.main.works runs up to about 7.22e9
 DEFAULT_SLICE = 100_000_000
 YEAR_MIN, YEAR_MAX = 1950, 2026
 
@@ -74,7 +75,7 @@ def textnet_sql(lo: int, hi: int, rx: str) -> str:
     rng = lambda col: f"{col} >= {lo} and {col} < {hi}"  # noqa: E731  (a range filter lets the server prune row groups)
     return f"""
 with nordic as (
-  select distinct work_id from oa.works_authorships where {rng('work_id')} and list_has_any(countries, {nb})
+  select distinct work_id from openalex.main.works_authorships where {rng('work_id')} and list_has_any(countries, {nb})
 ),
 base as (
   select w.work_id, w.title, w.publication_year, w.type, w.language, w.is_retracted, w.cited_by_count,
@@ -82,11 +83,11 @@ base as (
          w.primary_topic_domain_display_name as domain, ab.abstract,
          regexp_matches(coalesce(w.title, ''), '{rx}', 'i') as in_title,
          regexp_matches(coalesce(ab.abstract, ''), '{rx}', 'i') as in_abstract,
-         exists (select 1 from oa.works_keywords k where {rng('k.work_id')} and k.work_id = w.work_id
+         exists (select 1 from openalex.main.works_keywords k where {rng('k.work_id')} and k.work_id = w.work_id
                  and regexp_matches(coalesce(k.display_name, ''), '{rx}', 'i')) as in_keywords
   from nordic
-  join oa.works w on w.work_id = nordic.work_id and {rng('w.work_id')}
-  left join oa.works_abstracts ab on ab.work_id = w.work_id and {rng('ab.work_id')}
+  join openalex.main.works w on w.work_id = nordic.work_id and {rng('w.work_id')}
+  left join openalex.main.works_abstracts ab on ab.work_id = w.work_id and {rng('ab.work_id')}
   where w.publication_year between {YEAR_MIN} and {YEAR_MAX} and not coalesce(w.is_paratext, false)
 )
 select * from base where in_title or in_abstract or in_keywords
@@ -238,6 +239,27 @@ def cmd_assemble(args) -> None:
         row["swepub_record_id"] = r["record_id"]
         row["doi"] = r.get("doi")
 
+    # --- text net anchored on the researchers whose works count does not match OpenAlex (swe_author_textnet.py)
+    if AUTHOR_RAW.exists():
+        for r in read_jsonl(AUTHOR_RAW):
+            wid = int(r["work_id"])
+            count["author net hits"] += 1
+            if wid in known:
+                count["author net: already evaluated by the API corpus"] += 1
+                continue
+            row = pool.get(full_id(wid))
+            if row is not None:  # the country-anchored net saw it too
+                row["sources"].append("author_textnet")
+                continue
+            pool[full_id(wid)] = {
+                "id": full_id(wid), "display_name": (r["title"] or "").strip(), "abstract": r["abstract"] or "",
+                "publication_year": r["publication_year"], "type": r["type"], "language": LANG_FIX.get(r["language"], r["language"]),
+                "is_retracted": bool(r["is_retracted"]), "cited_by_count": r["cited_by_count"],
+                "topic": r["topic"], "field": r["field"], "domain": r["domain"],
+                "sources": ["author_textnet"], "text_hits": [k for k in ("title", "abstract", "keywords") if r[f"in_{k}"]],
+                "abstract_source": "openalex" if r["abstract"] else None, "keywords": [],
+            }
+
     # --- gates and abstract requirement
     kept, dropped = [], collections.Counter()
     for key, row in pool.items():
@@ -275,7 +297,7 @@ def cmd_assemble(args) -> None:
 def snapshots() -> dict:
     """The SweMetrics snapshot dates (the small `institutions` tables carry them, so this is instant)."""
     out = {}
-    for name, table in (("oa", "oa.institutions"), ("swepub", "swepub.institutions")):
+    for name, table in (("oa", "openalex.main.institutions"), ("swepub", "swepub.institutions")):
         out[name] = str(query(f"select max(snapshot_date) as d from {table}")[0]["d"])[:10]
     return out
 
@@ -303,7 +325,7 @@ def cmd_textnet(args) -> None:
         return
     if args.fresh and RAW.exists():
         RAW.unlink()
-    max_id = int(query("select max(work_id) as m from oa.works")[0]["m"])
+    max_id = int(query("select max(work_id) as m from openalex.main.works")[0]["m"])
     if full:
         lo0, hi0 = args.start, max(args.end, max_id + 1)
         done = set() if args.fresh else set(json.loads(DONE.read_text())) if DONE.exists() else set()

@@ -228,6 +228,40 @@ out (controls): about 15 % of the uncertain-band works Eikos rejected are CORE (
 runs the pending stages. `label_store.py import` brought the 9,287 earlier Eikos labels into the store (713 papers had
 been labelled twice, once in the sample and once in the band).
 
+### 3.2c Author metadata and the author-anchored text net (`swe_author_*.py`, `make author-facts`)
+
+**Problem.** For a researcher such as R. Abreu (A5107827756) OpenAlex lists 353 works while our data showed fewer. The
+cause is not author-list truncation (in the mirror the author sits at position 12 or earlier on every tested work): OpenAlex
+has since *merged* author profiles, while our corpus keeps the author ids from when it was fetched.
+
+**Source.** The SweMetrics mirror (catalog `openalex`; it replaced the old `oa` schema name in November 2026) holds complete
+authorships and the author tables. Slice scans by `work_id` in 10M ranges (100M ranges were erratic, 4 s to 11 min);
+the cost of a scan depends on the range, not on the number of author ids in the filter.
+
+**Metadata (what the app shows).** `swe_author_facts.py` -> `corpus/data/author_facts.jsonl`; `apply_author_facts.py` writes
+into `people_viz.json` and `people_taxonomy.json`: `openalex_works_count` and `total_papers` (the real OpenAlex total),
+`current_institution` (last known institution, where the researcher is now), and a refreshed `global_h_index` (the old
+cache never refreshed: only 16 % of its values matched the snapshot). `institution` and `country` are untouched
+because the maps use them; scores derived from the old total (`quantum_share`, x/y) are not recomputed.
+
+**Works.** A scan of every authorship of the researchers (`swe_author_works.py`: 773,325 works for 9,132 people, matching
+OpenAlex's own counts for 8,770 of 9,064 profiles exactly) found 636,660 works never evaluated. For the 4,990 people whose stored
+total differs from OpenAlex's by more than 10 %, `swe_author_textnet.py` runs the standard quantum term patterns server-side
+over their works (74,544 hits, 31,809 new works after the record gates), which go through the same classifier and Eikos
+gate as the SweMetrics pool. Blind validation (170 works, Haiku labels, `docs/validation/swe_author`): 94 % CORE when admitted by
+the classifier, 96 % by Eikos, 68 % among particle-physics topics (the collider topic "Quantum Chromodynamics and Particle
+Interactions" is mostly PERIPHERAL under the rubric and is *not* excluded), 13 % CORE in the rejected control.
+**Scope decision:** 96 % of the 15,138 admitted works have no Nordic/Baltic country (the researchers' work abroad or earlier),
+so the route admits only works with a Nordic/Baltic authorship country (`require_nordic_country` in
+`corpus/config/swe_admission.json`): 622 works. `split_nordic_corpus.py` can additionally credit a researcher's works from
+other affiliations to their home university file (`people_works.jsonl`, `SPLIT_PEOPLE_ATTRIBUTION=1`, off by default:
+it would add about 22,000 shard rows and change what the people counts mean; the geography counts always stay
+affiliation-based).
+
+**Record source.** `swepool_apply.py --records api` fetches full records of newly admitted works from the OpenAlex API in batches
+of 100 works per request (cached in `corpus/data/api_records_cache.jsonl`, Retry-After honoured, capped at 30 s). The mirror's
+authorship tables can take minutes per chunk when cold, so the API is far cheaper in time (about 157 requests for 15,000 works).
+
 ### 3.3 Split and authors
 
 `split_nordic_corpus.py` streams the final corpus once and writes, for each of the 53

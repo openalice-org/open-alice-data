@@ -23,7 +23,8 @@ from datetime import datetime, timezone
 
 SPRINT11 = pathlib.Path(__file__).resolve().parent
 SPRINT5_PEOPLE = str(SPRINT11 / "data" / "people_viz.json")
-SPRINT2_WORKS = str(SPRINT11 / "data" / "all_universities_works.jsonl")
+# people-level union (affiliation-based works + the researchers' works from other affiliations); see split_nordic_corpus.py
+SPRINT2_WORKS = str(SPRINT11 / "data" / "all_people_works.jsonl")
 OUT_PATH = str(SPRINT11 / "data" / "people_taxonomy.json")
 
 ACCEPTED_LABELS = {"core_quantum", "likely_quantum"}
