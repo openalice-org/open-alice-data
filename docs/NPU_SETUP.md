@@ -106,8 +106,7 @@ scatter) cannot run on the NPU.
 | Embedding, 512-token bucket | about 12 texts/s |
 | Eikos labelling on the iGPU | about 0.5 s per paper |
 
-Embeddings match CPU fp32 at cosine similarity 1.00000. Overall, the rescue pass takes about 2 hours
-(METHODOLOGY section 6).
+Embeddings match CPU fp32 at cosine similarity 1.00000. Overall, the rescue pass takes about 2 hours.
 
 ## 6. Memory
 
